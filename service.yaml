@@ -2,14 +2,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  labels:
-    app: solar-system
-  name: solar-system-service
+  name: nginx-service
+  namespace: default
 spec:
-  ports:
-    - port: 80
-      protocol: TCP
-      targetPort: 80
+  type: ClusterIP
   selector:
-    app: solar-system
-  type: NodePort
+    app: nginx-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
