@@ -2,23 +2,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: nginx-app
+  namespace: default
   labels:
-    app: solar-system
-  name: solar-system
+    app: nginx-app
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
-      app: solar-system
-  strategy: {}
+      app: nginx-app
   template:
     metadata:
       labels:
-        app: solar-system
+        app: nginx-app
     spec:
       containers:
-        - image: siddharth67/solar-system:v2
-          name: solar-system
-          imagePullPolicy: Always
+        - name: nginx
+          image: nginx:1.27
           ports:
             - containerPort: 80
